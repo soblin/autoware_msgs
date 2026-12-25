@@ -10,7 +10,7 @@ uint8 AUTO = 0
 uint8 DIRECT = 1
 
 # Input pose used as an initial guess (AUTO) or as the initial position itself (DIRECT) (optional)
-# default: not provided (empty array)
+# default: not provided (empty array). DIRECT fails if the array is empty.
 geometry_msgs/PoseWithCovarianceStamped[<=1] pose_with_covariance
 
 # Variable to set initialization method (required)
@@ -29,5 +29,6 @@ uint16 ERROR_GNSS = 3
 # The pose estimation (e.g. alignment or localization trigger) failed
 uint16 ERROR_ESTIMATION = 4
 
-# Result status of the initialization request. On failure, one of the ERROR CODES above is set. (required)
+# Result status of the initialization request. (required)
+# On failure, the code is one of the ERROR CODES above or a generic code from autoware_common_msgs/msg/ResponseStatus.
 autoware_common_msgs/ResponseStatus status
